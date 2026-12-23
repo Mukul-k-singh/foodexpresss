@@ -1,0 +1,7 @@
+- [x] Inspect empty repository
+- [x] Model data, sessions and permissions
+- [x] Implement catalog, checkout, delivery, events and administration
+- [x] Connect responsive React dashboards
+- [x] Seed demo, generate API references and manual scenarios
+- [x] Build and smoke check
+- [ ] Full manual regression and device checks in docs/MANUAL_TESTING.md

@@ -1,0 +1,195 @@
+button.where {
+  display: flex;
+  background: #fff8f3;
+  min-width: 0;
+  text-align: left;
+  padding: 7px 12px;
+  border-color: #f6dfd0;
+  max-width: 360px;
+}
+.where svg,
+.locator svg {
+  color: #de4912;
+  flex: none;
+}
+.where span {
+  min-width: 0;
+}
+.where small {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.where strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.location-panel {
+  width: min(620px, 96vw);
+  max-height: 92dvh;
+  overflow: auto;
+  border-radius: 22px;
+  padding: 22px;
+  color: #27211c;
+  box-shadow: 0 16px 80px #30180445;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.location-panel::backdrop {
+  background: #241b16a6;
+}
+.location-panel h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.location-panel h3 {
+  margin: 16px 0 8px;
+}
+.location-panel p {
+  font-size: 13px;
+}
+.location-panel a {
+  color: #ae370c;
+  text-decoration: underline;
+}
+.pinmap {
+  height: 245px;
+  border-radius: 15px;
+  background: #f6ede4;
+  isolation: isolate;
+}
+.pinmap img {
+  max-width: none;
+}
+.pinmap a {
+  color: #185077;
+}
+.lookup,
+.coords,
+.address-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.lookup {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.lookup input,
+.coords label,
+.address-form label,
+.address-form input {
+  min-width: 0;
+}
+.locator,
+.place-option {
+  width: 100%;
+  justify-content: flex-start;
+  color: #af370c;
+  text-align: left;
+  margin: 10px 0;
+}
+.place-option {
+  padding: 6px;
+  border: 0;
+  color: #33261e;
+  overflow-wrap: anywhere;
+}
+.address-row {
+  padding: 6px 12px 12px;
+  margin: 10px 0;
+  border: 1px solid #eee4df;
+  border-radius: 14px;
+}
+.address-row .row button {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.address-row.chosen {
+  border-color: var(--orange);
+}
+.confirm-pin {
+  display: grid;
+  gap: 10px;
+}
+.actions {
+  grid-column: 1/-1;
+}
+.pin-message {
+  color: #a4350f;
+  font-size: 14px;
+}
+.location-panel button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.estimate {
+  color: #715044;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  header nav:has(.where) {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    row-gap: 8px;
+  }
+  .where {
+    order: 10;
+    flex-basis: 100%;
+    max-width: none !important;
+    justify-content: flex-start;
+  }
+  .where strong {
+    display: inline;
+    margin-left: 10px;
+  }
+  .where svg:last-child {
+    margin-left: auto;
+  }
+  .where span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+@media (max-width: 520px) {
+  .location-panel {
+    padding: 15px;
+  }
+  .address-form {
+    grid-template-columns: 1fr;
+  }
+  .location-panel input,
+  .location-panel select {
+    font-size: 16px;
+    padding: 9px;
+  }
+  .pinmap {
+    height: 195px;
+  }
+  .location-panel button {
+    font-size: 13px;
+  }
+}
+.where span,
+.where strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.where strong {
+  display: block;
+  margin-left: 0;
+}
+@media (max-width: 900px) {
+  .where strong {
+    font-size: 13px;
+  }
+  .where span {
+    overflow: visible;
+  }
+}
