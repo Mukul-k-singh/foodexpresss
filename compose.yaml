@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--replSet", "food", "--bind_ip_all"]
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status(); } catch(e) { rs.initiate({_id:'food',members:[{_id:0,host:'mongo:27017'}]}); } quit(db.hello().isWritablePrimary ? 0 : 1);"
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  backend:
+    build: ./backend
+    image: foodexpress-backend:v1
+    env_file:
+      - .env.docker
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "5001"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5001/').then(() => process.exit(0)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    image: foodexpress-frontend:v1
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
+  uploads_data:
