@@ -40,7 +40,7 @@ app.use(
       (r.headers.origin &&
         ![
           process.env.ORIGIN,
-          "http://localhost:5000",
+          "http://localhost:5001",
           "http://127.0.0.1:5000",
         ].includes(r.headers.origin)) ||
       (r.headers["sec-fetch-site"] === "cross-site" && r.cookies.refresh)
@@ -98,6 +98,6 @@ app.use((e, r, res, next) => {
             : "Invalid request",
   });
 });
-server.listen(5000, "127.0.0.1", () =>
-  console.log("API http://localhost:5000"),
+server.listen(5001, "127.0.0.1", () =>
+  console.log("API http://localhost:5001"),
 );
