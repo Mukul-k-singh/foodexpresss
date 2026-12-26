@@ -16,7 +16,7 @@ The local command creates backend/.env with a random JWT secret and demo passwor
 
 1. Run `npm run mongo --prefix backend`. Wait for the MongoDB URI. This development helper downloads a real mongod on first run, starts one replica member on loopback port 27118 and persists WiredTiger data in backend/.mongo. Keep it running. With an existing replica set or Atlas, set MONGODB_URI and skip this step.
 2. For a new demo or to add missing menu items to the five original demo restaurants, run `npm run seed --prefix backend`. Then run `npm start --prefix backend`. The development seed skips account and order creation when users already exist. It enriches the original demo menus by owner email and restaurant name and skips duplicate dishes. The two photo sheets in frontend/public/photos are generated demo illustrations.
-3. Run `npm run dev --prefix frontend`. Visit http://localhost:5173 and http://127.0.0.1:5000/api-docs/. Build with `npm run build --prefix frontend`.
+3. Run `npm run dev --prefix frontend`. Visit http://localhost:5188 and http://127.0.0.1:5001/api-docs/. Build with `npm run build --prefix frontend`.
 
 Stop each service with Ctrl+C, stopping MongoDB last. Use the same local .env on restart. Avoid sharing the local database, uploads or environment files.
 
@@ -37,7 +37,7 @@ All demo users initially share the generated DEMO_PASSWORD in backend/.env. To s
 |---|---|
 | MONGODB_URI | MongoDB database with transaction support, default local foodexpress replica set |
 | JWT_SECRET | Random signing key, minimum 32 characters |
-| ORIGIN | Browser origin, default http://localhost:5173 |
+| ORIGIN | Browser origin, default http://localhost:5188 |
 | NODE_ENV | development for local demo. Production enables Secure cookies and disables local reset links and seeding |
 | DEMO_PASSWORD | Local seed input only |
 | SMTP_URL and MAIL_FROM | Optional local mail transport and sender. Without SMTP, development prints the one-use reset URL in the API console |
@@ -53,8 +53,8 @@ All demo users initially share the generated DEMO_PASSWORD in backend/.env. To s
 ## Troubleshooting
 
 - For a server selection timeout, check that the database is listening and the replica set name matches. A standalone MongoDB cannot commit these transactions.
-- On macOS, localhost:5000 can resolve to AirPlay. Use 127.0.0.1:5000 for the API. Vite already proxies to IPv4. Check port conflicts if startup reports EADDRINUSE.
-- A 401 on the first anonymous refresh is expected. Use localhost:5173 consistently for the UI. Sign in again after account suspension or password changes.
+- On macOS, localhost:5000 can resolve to AirPlay. Use 127.0.0.1:5001 for the API. Vite already proxies to IPv4. Check port conflicts if startup reports EADDRINUSE.
+- A 401 on the first anonymous refresh is expected. Use localhost:5188 consistently for the UI. Sign in again after account suspension or password changes.
 - For a 403 check the account and restaurant approvals separately. For a 409 check the current order state, opening hours, stock and idempotency key.
 - A new owner first needs account approval, then registers a restaurant and awaits separate approval. Add a category before dishes.
 - Uploaded photos must be JPEG or PNG up to 3,000,000 bytes. The API serves backend/uploads through Vite. Use HTTPS image URLs for external images.
