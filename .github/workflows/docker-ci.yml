@@ -9,7 +9,43 @@ permissions:
   contents: read
 
 jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Create CI environment
+        run: |
+          cp .env.docker.example .env.docker
+          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -hex 32)|" .env.docker
+
+      - name: Start application
+        run: docker compose up -d --build --wait
+
+      - name: Test frontend
+        run: curl -fsS --retry 5 --retry-connrefused http://localhost:8081/
+
+      - name: Test Swagger
+        run: curl -fsS http://localhost:8081/api-docs/
+
+      - name: Check database
+        run: |
+          docker compose exec -T mongo mongosh --quiet --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Cleanup test containers
+        if: always()
+        run: docker compose down -v
+
   build-and-push:
+    needs: smoke-test
     runs-on: ubuntu-latest
 
     steps:
